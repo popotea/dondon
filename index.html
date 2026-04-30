@@ -72,10 +72,8 @@
       <label>配送：
         <select id="delivery">
           <option value="">全部</option>
-          <option value="超商取貨">僅含超商取貨</option>
-          <option value="一般宅配">僅含宅配</option>
-          <option value="僅超商">只支援超商（不含宅配）</option>
-          <option value="僅宅配">只支援宅配（不含超商）</option>
+          <option value="cvs">可超商取貨</option>
+          <option value="home">純宅配（不含超商）</option>
         </select>
       </label>
       <label>排序：
@@ -167,11 +165,8 @@ function applyFilters() {
     if (it.price < pMin || it.price > pMax) return false;
     if (dv) {
       const hasCvs = it.delivery.includes('超商取貨');
-      const hasHome = it.delivery.includes('一般宅配') || it.delivery.includes('宅配');
-      if (dv === '超商取貨' && !hasCvs) return false;
-      if (dv === '一般宅配' && !hasHome) return false;
-      if (dv === '僅超商' && !(hasCvs && !hasHome)) return false;
-      if (dv === '僅宅配' && !(hasHome && !hasCvs)) return false;
+      if (dv === 'cvs' && !hasCvs) return false;
+      if (dv === 'home' && hasCvs) return false;
     }
     return true;
   });
